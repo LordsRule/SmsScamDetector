@@ -32,8 +32,7 @@ Hinglish phrases such as "otp bata do" are covered.
 All points are constants at the top of `detector/ScamRules.kt`. The level limits are in `detector/RiskScorer.kt`.
 
 ## Build and run
-
-1. Install **JDK 17** (Gradle 8.7 does not run on Java 22 or newer) and the Android SDK.
+1. Install JDK 17 (JDK 21 also works) and the Android SDK. Very new Java versions (we saw the build fail on Java 25 and 27) do not work with Gradle 8.7.
 2. Open the project folder in Android Studio and let Gradle sync. Set Gradle JDK to 17 if Studio asks.
 3. Create `local.properties` with your SDK path if Studio did not: `sdk.dir=C\:\\Users\\<you>\\AppData\\Local\\Android\\Sdk`
 4. Run on a phone or emulator and allow the SMS and notification permissions.
