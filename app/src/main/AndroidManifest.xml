@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Needed to be told when an SMS arrives (asked at runtime too) -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <!-- Needed to show warning notifications on Android 13+ (asked at runtime too) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- READ_SMS is deliberately NOT requested: this version only scans new messages -->
+
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:localeConfig="@xml/locales_config"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SmsScamDetector"
+        tools:targetApi="31">
+
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.ScannerActivity" android:exported="true"
+            android:label="@string/share_target_label"
+            android:parentActivityName=".MainActivity">
+            <!-- Share sheet: "Share" a message from any app -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- Select text in another app, then pick this app from the menu -->
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.WarningActivity" android:exported="false"
+            android:parentActivityName=".MainActivity" />
+        <activity android:name=".ui.ProtectedViewerActivity" android:exported="false" />
+        <activity android:name=".ui.DetailsActivity" android:exported="false" />
+        <activity android:name=".ui.HistoryActivity" android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <!-- Lets AppCompat remember the chosen language on Android 12 and older -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+
+        <!-- Only the system (BROADCAST_SMS) may call this receiver -->
+        <receiver
+            android:name=".receiver.SmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

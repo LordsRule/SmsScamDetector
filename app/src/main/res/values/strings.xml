@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SMS Scam Detector</string>
+
+    <!-- Risk levels -->
+    <string name="label_safe">Safe</string>
+    <string name="label_suspicious">Be careful</string>
+    <string name="label_high_risk">Likely scam</string>
+
+    <!-- Home screen -->
+    <string name="tagline">Spots scam texts before you tap anything.</string>
+    <string name="protection_on">Protection is on</string>
+    <string name="protection_off">Protection is off</string>
+    <string name="protection_sub">New messages are checked automatically.</string>
+    <string name="status_sms_needed_title">SMS permission needed</string>
+    <string name="status_sms_needed_hint">Allow SMS access so new messages can be checked.</string>
+    <string name="btn_grant_permissions">Grant permissions</string>
+    <string name="total_scans_initial">Total scans: 0</string>
+    <string name="total_scans_format">Total scans: %1$d</string>
+    <string name="btn_check">Check a message</string>
+    <string name="btn_history">Scan history</string>
+    <string name="recent_scans">Recent scans</string>
+    <string name="see_all">See all</string>
+    <string name="about_title">About this app</string>
+    <string name="about_body">This app gives an estimate. It cannot catch every scam and may flag some safe messages. It cannot block or change messages in your normal SMS app. Never share OTPs, PINs or passwords.</string>
+    <string name="dialog_permission_title">Permission needed</string>
+    <string name="dialog_permission_message">Please allow the SMS and notification permissions in the app settings.</string>
+    <string name="btn_open_settings">Open settings</string>
+    <string name="btn_not_now">Not now</string>
+    <string name="cd_about">About this app</string>
+    <string name="cd_theme">Change theme</string>
+    <string name="cd_shield">Protection status icon</string>
+    <string name="cd_back">Go back</string>
+    <string name="theme_title">Theme</string>
+    <string name="theme_system">Follow phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Check a message screen -->
+    <string name="title_scanner">Check a message</string>
+    <string name="hint_sender">Sender (optional)</string>
+    <string name="input_hint">Paste the message you received</string>
+    <string name="btn_check_now">Check now</string>
+    <string name="btn_paste">Paste from clipboard</string>
+    <string name="btn_sample">Try a sample message</string>
+    <string name="btn_clear">Clear</string>
+    <string name="sample_loaded_format">Loaded sample: %1$s (%2$s)</string>
+    <string name="error_empty_sms">Paste or type a message first</string>
+    <string name="toast_clipboard_empty">Clipboard is empty</string>
+    <string name="default_manual_sender">Manual check</string>
+    <string name="toast_scan_failed">Scan failed: %1$s</string>
+
+    <!-- Result / Warning screen -->
+    <string name="title_scan_result">Scan result</string>
+    <string name="banner_high_title">Likely scam detected</string>
+    <string name="banner_suspicious_title">Be careful with this message</string>
+    <string name="banner_safe_title">No major warning signs found</string>
+    <string name="banner_safe_sub">Still be careful. Never share OTPs or passwords.</string>
+    <string name="banner_link_sub">This message contains a suspicious link.</string>
+    <string name="banner_risky_sub">This message asks for something risky.</string>
+    <string name="why_title">Why we think so</string>
+    <string name="no_warning_signs">No warning signs found</string>
+    <string name="tip_high">Do not tap any link or reply. Delete the message or report it.</string>
+    <string name="tip_suspicious">Verify with the official app or helpline before taking any action.</string>
+    <string name="tip_safe">Looks safe, but never share OTPs, PINs, or passwords.</string>
+    <string name="heading_link_protected">Link protected</string>
+    <string name="btn_view_safely">View message safely</string>
+    <string name="btn_detection_details">Detection details</string>
+    <string name="btn_copy_without_link">Copy text without link</string>
+    <string name="btn_go_back">Go back</string>
+    <string name="btn_report">Report</string>
+    <string name="btn_reported">Reported</string>
+    <string name="clip_label_safe_sms">SMS without links</string>
+    <string name="toast_copied_without_links">Message copied without links</string>
+    <string name="dialog_reported_title">Saved as reported</string>
+    <string name="dialog_reported_message">This prototype only marks the message as reported on this phone.\n\nTo report real cyber fraud in India, use the national cybercrime portal or the 1930 helpline (please verify the current details before relying on them).</string>
+    <string name="btn_ok">Ok</string>
+
+    <!-- History screen -->
+    <string name="title_history">Scan history</string>
+    <string name="filter_all">All</string>
+    <string name="empty_history">No scans yet. Check your first message.</string>
+    <string name="empty_filter">Nothing here for this filter.</string>
+    <string name="btn_clear_history">Clear history</string>
+    <string name="dialog_clear_history_title">Clear history?</string>
+    <string name="dialog_clear_history_message">All saved scans on this phone will be deleted.</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="history_time_reported_format">%1$s  -  Reported</string>
+
+    <!-- Details screen -->
+    <string name="title_details">Detection details</string>
+    <string name="details_header_format">%1$s - %2$d/100</string>
+    <string name="details_meta_format">From %1$s - %2$s</string>
+    <string name="details_message_heading">Message (links made harmless)</string>
+    <string name="details_rules_heading">Rules that fired</string>
+    <string name="details_no_rules">No rules fired</string>
+    <string name="details_total_capped_format">Total: %1$d points, capped at 100</string>
+    <string name="details_total_format">Total: %1$d points</string>
+    <string name="details_score_legend">Score 0-29 Safe, 30-59 Be careful, 60 and above Likely scam.</string>
+    <string name="details_note">This is an estimate, not a guarantee.</string>
+
+    <!-- Protected viewer -->
+    <string name="title_protected_viewer">Protected viewer</string>
+    <string name="protected_sender_format">From: %1$s</string>
+    <string name="protected_badge_format">%1$s - %2$d/100</string>
+    <string name="protected_note_safe">No major warning signs, but only open links you trust.</string>
+    <string name="protected_note_risky">Links in this message are protected. They cannot be opened from this screen.</string>
+    <string name="heading_links_in_message">Links in this message</string>
+    <string name="link_protected_tag">Link protected</string>
+    <string name="link_protected_banner">Link protected - interaction blocked</string>
+    <string name="link_protected_cd">Link protected. Interaction blocked.</string>
+    <string name="btn_reveal_link">I understand the risk, show link text</string>
+    <string name="dialog_reveal_title">Show the real link text?</string>
+    <string name="dialog_reveal_message">This link looks dangerous. It will only be shown as plain text and will not open.\n\nDo not type it into a browser and never enter OTPs, PINs or passwords on it.</string>
+    <string name="btn_show_text">Show text</string>
+
+    <!-- Notifications and receiver -->
+    <string name="notification_channel_name">Scam alerts</string>
+    <string name="notification_channel_desc">Warnings about suspicious SMS messages</string>
+    <string name="notification_high_title">Likely scam SMS detected</string>
+    <string name="notification_suspicious_title">Suspicious SMS detected</string>
+    <string name="notification_text_format">From %1$s - Risk %2$d/100 - Do not tap any link. Tap to view safely.</string>
+    <string name="unknown_sender">Unknown</string>
+
+    <!-- Language -->
+    <string name="cd_language">Change language</string>
+    <string name="language_title">Language</string>
+    <string name="language_system">Follow phone</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_hindi" translatable="false">हिन्दी</string>
+    <string name="lang_toggle_label" translatable="false">A/अ</string>
+
+    <!-- Why a message was flagged (text of each detector finding) -->
+    <string name="finding_link_one">Contains a link</string>
+    <string name="finding_link_many">Contains %1$d links</string>
+    <string name="finding_link_structure">Suspicious link: %1$s</string>
+    <string name="struct_shortener">link shortener hides the real address</string>
+    <string name="struct_openhost">free page-hosting site, anyone can put a page here</string>
+    <string name="struct_ip">IP address instead of a domain name</string>
+    <string name="struct_userinfo">contains an @ sign to disguise the address</string>
+    <string name="struct_hyphens">many hyphens in the domain</string>
+    <string name="struct_digits">many digits in the domain</string>
+    <string name="struct_longlink">very long link</string>
+    <string name="struct_punycode">look-alike (punycode) domain</string>
+    <string name="struct_phishy">domain contains \"%1$s\"</string>
+    <string name="finding_odd_tld">Unusual or high-risk domain ending (%1$s)</string>
+    <string name="finding_brand">Link imitates a known brand (%1$s)</string>
+    <string name="finding_no_https">Link does not use HTTPS</string>
+    <string name="finding_banking">Bank / KYC / account request (%1$s)</string>
+    <string name="finding_credential">Asks for OTP / PIN / password (%1$s)</string>
+    <string name="finding_urgency">Urgent or threatening language (%1$s)</string>
+    <string name="finding_prize">Prize / lottery wording (%1$s)</string>
+    <string name="finding_threat">Pretends to be a utility or government office (%1$s)</string>
+    <string name="finding_lure">Easy-money offer: job, loan or returns (%1$s)</string>
+    <string name="finding_combo">Asks for something and pushes a deadline at the same time</string>
+    <string name="finding_sender_link">Link sent from a regular phone number, not a registered sender ID (weak signal)</string>
+    <string name="finding_sender_demand">Demand sent from a regular phone number, not a registered sender ID (weak signal)</string>
+
+    <!-- Mark as safe, delete one scan, share to scanner -->
+    <string name="btn_mark_safe">Mark as safe</string>
+    <string name="btn_unmark_safe">Remove safe mark</string>
+    <string name="dialog_mark_safe_title">Mark this message as safe?</string>
+    <string name="dialog_mark_safe_message">Do this only if you are sure, for example the sender is someone you know. History and counts will show it as safe. The detection details stay as they were.</string>
+    <string name="toast_marked_safe">Marked as safe</string>
+    <string name="toast_safe_mark_removed">Safe mark removed</string>
+    <string name="banner_marked_safe_sub">You marked this message as safe.</string>
+    <string name="details_marked_safe_note">You marked this message as safe.</string>
+    <string name="history_time_marked_safe_format">%1$s  -  Marked safe by you</string>
+    <string name="snackbar_scan_deleted">Scan deleted</string>
+    <string name="btn_undo">Undo</string>
+    <string name="share_target_label">Check for scam</string>
+    <string name="shared_loaded">Message received from another app. Tap Check now.</string>
+</resources>

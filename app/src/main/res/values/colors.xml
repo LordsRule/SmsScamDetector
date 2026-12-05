@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cream">#F1EEE8</color>
+    <color name="card_white">#FBFAF7</color>
+    <color name="teal_light">#DCE9E6</color>
+    <color name="ink">#1B2B29</color>
+    <color name="ink_muted">#5E6F6C</color>
+    <color name="deep_teal">#0E4F4A</color>
+    <color name="safe">#2E7D4F</color>
+    <color name="safe_text">#1F6B40</color>
+    <color name="safe_light">#DDEEE3</color>
+    <color name="suspicious">#C98A1B</color>
+    <color name="suspicious_text">#8F5A00</color>
+    <color name="suspicious_light">#F6EBD3</color>
+    <color name="danger">#FF6F5E</color>
+    <color name="danger_text">#B3261E</color>
+    <color name="danger_light">#FFE3DF</color>
+</resources>
