@@ -10,7 +10,7 @@ python -m pip install -r ml\requirements.txt
 Dependencies: `scikit-learn`, `pandas`, `datasets`, `numpy`.
 
 ## 2. Reproducing the Dataset, Models, and Evaluation
-Run in this order from the repository root (`C:\abhay\SmsScamDetector-step1-detector`):
+Run in this order from the repository root:
 
 1. **Generate synthetic hard-negatives & Hinglish data** (optional; `ml/data/custom_hinglish.csv` is already committed):
    ```powershell
