@@ -156,6 +156,7 @@
     <string name="finding_combo">Asks for something and pushes a deadline at the same time</string>
     <string name="finding_sender_link">Link sent from a regular phone number, not a registered sender ID (weak signal)</string>
     <string name="finding_sender_demand">Demand sent from a regular phone number, not a registered sender ID (weak signal)</string>
+    <string name="finding_ml">Message wording matches known scams (%1$s%% confidence)</string>
 
     <!-- Mark as safe, delete one scan, share to scanner -->
     <string name="btn_mark_safe">Mark as safe</string>

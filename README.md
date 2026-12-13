@@ -82,3 +82,7 @@ res/        layouts, strings (English in values/, Hindi in values-hi/), themes, 
 ## Before sharing the project
 
 Do not share `local.properties` (your SDK path) or the `org.gradle.java.home` line in `gradle.properties` (your JDK path). Remove the `build` folders.
+
+## Credits and licence
+
+Code is MIT licensed (see [LICENSE](LICENSE)). Datasets and credits are in [ml/DATASETS.md](ml/DATASETS.md).

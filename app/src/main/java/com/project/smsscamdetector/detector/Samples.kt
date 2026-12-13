@@ -1,6 +1,13 @@
 package com.project.smsscamdetector.detector
 
-data class Sample(val title: String, val sender: String, val text: String, val expected: RiskLevel)
+// expected = rules-only result (used by ScamEngineTest); expectedWithMl = result when the ML model is also loaded.
+data class Sample(
+    val title: String,
+    val sender: String,
+    val text: String,
+    val expected: RiskLevel,
+    val expectedWithMl: RiskLevel? = null
+)
 
 /** Fake, harmless test messages. Only reserved ".test" / example.com addresses are used. */
 object Samples {
@@ -16,7 +23,8 @@ object Samples {
             RiskLevel.HIGH),
         Sample("4. Fake delivery", "+919800000002",
             "Your parcel is held. Pay ₹10 redelivery fee: http://track-parcel.example.test/pay",
-            RiskLevel.SUSPICIOUS),
+            RiskLevel.SUSPICIOUS,
+            expectedWithMl = RiskLevel.HIGH),
         Sample("5. Normal message", "+919876543210",
             "Hi, are we meeting at 6 pm today? Bring the notes.",
             RiskLevel.SAFE),

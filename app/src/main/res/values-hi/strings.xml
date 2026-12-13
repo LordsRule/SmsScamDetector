@@ -133,6 +133,7 @@
     <string name="finding_combo">कुछ माँगा जा रहा है और साथ में जल्दी करने का दबाव भी है</string>
     <string name="finding_sender_link">लिंक आम फ़ोन नंबर से आया है, रजिस्टर्ड सेंडर ID से नहीं (कमज़ोर संकेत)</string>
     <string name="finding_sender_demand">माँग आम फ़ोन नंबर से आई है, रजिस्टर्ड सेंडर ID से नहीं (कमज़ोर संकेत)</string>
+    <string name="finding_ml">मैसेज के शब्द जाने-माने स्कैम से मिलते हैं (%1$s%% भरोसा)</string>
     <string name="btn_mark_safe">सुरक्षित चिह्नित करें</string>
     <string name="btn_unmark_safe">सुरक्षित का निशान हटाएँ</string>
     <string name="dialog_mark_safe_title">इस मैसेज को सुरक्षित मानें?</string>

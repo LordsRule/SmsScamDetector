@@ -39,7 +39,7 @@ fun ScanResult.shownLevel(): RiskLevel = if (markedSafe) RiskLevel.SAFE else ris
 
 fun ScanResult.urlList(): List<String> = urls.split("\n").filter { it.isNotBlank() }
 
-private val CODE_FORMAT = Regex("[a-z_]{3,20}")
+private val CODE_FORMAT = Regex("[a-z_]{2,20}")
 
 fun ScanResult.findings(): List<Finding> = reasons.split("\n").mapNotNull { line ->
     val firstTab = line.indexOf('\t')

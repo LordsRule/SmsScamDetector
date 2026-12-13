@@ -10,3 +10,9 @@
 *.aab
 *.jks
 *.keystore
+ml/data/my_real_sms.csv
+# third-party datasets: downloaded by ml/prepare_data.py, not committed
+ml/data/*.csv
+!ml/data/custom_hinglish.csv
+ml/out/probs_*.csv
+ml/parity_cases.json

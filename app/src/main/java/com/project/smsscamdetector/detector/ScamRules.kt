@@ -114,6 +114,7 @@ object ScamRules {
     const val C_COMBO = "combo"
     const val C_SENDER_LINK = "sender_link"
     const val C_SENDER_DEMAND = "sender_demand"
+    const val C_ML = "ml"
 
     private val WHITESPACE = Regex("\\s+")
 
@@ -153,6 +154,17 @@ object ScamRules {
 
     fun checkPrize(text: String): Finding? =
         textFinding(text, PRIZE, P_PRIZE, C_PRIZE, "Prize / lottery wording")
+
+    fun checkMl(p: Float?): Finding? {
+        p ?: return null
+        val pts = when {
+            p >= 0.95f -> 40
+            p >= 0.85f -> 20
+            else -> return null
+        }
+        val pct = (p * 100).toInt()
+        return Finding("Message wording matches known scams ($pct% confidence)", pts, C_ML, "$pct")
+    }
 
     fun checkThreat(text: String): Finding? =
         textFinding(text, THREAT, P_THREAT, C_THREAT, "Pretends to be a utility or government office")

@@ -25,6 +25,7 @@ fun Finding.localizedReason(context: Context): String = when (code) {
     ScamRules.C_COMBO -> context.getString(R.string.finding_combo)
     ScamRules.C_SENDER_LINK -> context.getString(R.string.finding_sender_link)
     ScamRules.C_SENDER_DEMAND -> context.getString(R.string.finding_sender_demand)
+    ScamRules.C_ML -> context.getString(R.string.finding_ml, detail)
     else -> reason
 }
 
