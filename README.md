@@ -30,6 +30,7 @@ Messages from known official domains are not marked as suspicious, and sentences
 Hinglish phrases such as "otp bata do" are covered.
 
 All points are constants at the top of `detector/ScamRules.kt`. The level limits are in `detector/RiskScorer.kt`.
+
 ## Machine-learning signal (extra, optional)
 
 On top of the rules, the app has a small text classifier. It was trained offline in Python (scripts in `ml/`): TF-IDF over words and word pairs, then logistic regression. The result is saved as `app/src/main/assets/scam_model.json` (5,000 terms and their weights). On the phone, `MlClassifier.kt` reads that file and works out a scam probability in plain Kotlin. There is no ML library and no internet.
