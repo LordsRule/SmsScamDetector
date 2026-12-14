@@ -30,6 +30,28 @@ Messages from known official domains are not marked as suspicious, and sentences
 Hinglish phrases such as "otp bata do" are covered.
 
 All points are constants at the top of `detector/ScamRules.kt`. The level limits are in `detector/RiskScorer.kt`.
+## Machine-learning signal (extra, optional)
+
+On top of the rules, the app has a small text classifier. It was trained offline in Python (scripts in `ml/`): TF-IDF over words and word pairs, then logistic regression. The result is saved as `app/src/main/assets/scam_model.json` (5,000 terms and their weights). On the phone, `MlClassifier.kt` reads that file and works out a scam probability in plain Kotlin. There is no ML library and no internet.
+
+How it is used:
+- A probability of 0.95 or more adds 40 points, and 0.85 or more adds 20 points. The rules add the rest, and the same levels apply (30 and 60).
+- It is only a bonus. If the model is missing or fails, the rules decide on their own and the app keeps working.
+- It helps with wording that looks like a scam even when no single rule matches.
+
+Results on the held-out Indian test set (286 messages, simulated registered sender ID):
+
+| | Rules only | Rules + ML |
+|---|---|---|
+| Scams flagged as Be careful or Likely scam | 41.3% | 47.6% |
+| Scams flagged as Likely scam | 12.7% | 23.8% |
+| Safe messages wrongly flagged | 1.8% | 3.1% |
+
+So the ML finds more scams, but it also raises false alarms a little. The test set is small, so these numbers are rough. Full tables are in `ml/out/FINAL_RESULTS.md`.
+
+Limits: the public datasets have no real sender IDs (they are simulated), some "legit" labels are marketing messages, the final model was also trained on ScamShield-IN so it has no fully independent test, and the UCI set is mostly old UK spam.
+
+To retrain: `pip install -r ml/requirements.txt`, then `python ml/prepare_data.py` and `python ml/train.py`. The datasets are downloaded from their sources and are not stored in this repo (see `ml/DATASETS.md`).
 
 ## Build and run
 1. Install JDK 17 (JDK 21 also works) and the Android SDK. Very new Java versions (we saw the build fail on Java 25 and 27) do not work with Gradle 8.7.
@@ -60,6 +82,7 @@ receiver/   SmsReceiver (incoming SMS) and NotificationHelper
 data/       Room database: ScanResult, ScanDao, AppDatabase, ScanManager
 ui/         screens: Scanner, Warning (result), Details, Protected viewer, History, and small helpers
 util/       Prefs (saved settings)
+ml/         Python scripts and reports for the ML signal (training, evaluation)
 res/        layouts, strings (English in values/, Hindi in values-hi/), themes, icons
 ```
 
